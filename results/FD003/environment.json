@@ -1,7 +1,7 @@
 {
   "aeropredict": "1.0.0",
-  "git_commit": "e31a0d0d0af492b0a588ee7c5f1d5bd2fbb92b12",
-  "command": "python -m aeropredict.run --data-dir data_local --out results --subsets FD003",
+  "git_commit": "08ec7d0b81bfe11a4f92a2d3fecd95e9de5aae84",
+  "command": "python -m aeropredict.run --data-dir data --out results --subsets FD003",
   "python": "3.11.15",
   "platform": "Linux-6.1.192-240.417.amzn2023.x86_64-x86_64-with-glibc2.34",
   "processor": "x86_64",

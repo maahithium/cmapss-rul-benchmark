@@ -23,7 +23,7 @@ The full tables, with MAE, the PHM08 (NASA) score, validation RMSE and fit times
 
 ### Findings
 
-1. **Gradient-boosted trees on hand-built window features beat both neural networks on every subset.** The margin over the LSTM is 1.3 to 2.7 cycles. The trees also train 7 to 41 times faster on CPU: 2–3 s per fit, against 15–33 s for the CNN and 46–119 s for the LSTM.
+1. **Gradient-boosted trees on hand-built window features beat both neural networks on every subset.** The margin over the LSTM is 1.3 to 2.7 cycles. The trees also train 7 to 41 times faster on CPU: 2–3 s per fit, against 15–34 s for the CNN and 45–120 s for the LSTM.
 2. **Normalising sensors per operating condition matters most on FD002 and FD004.** These subsets mix six altitude/Mach/throttle settings. With one pooled normalisation, the trees score 16.51 on FD002 and 18.71 on FD004. With per-condition normalisation they score 12.95 and 13.87. On FD001 and FD003 there is only one condition, so the two variants are identical. See [`results/ablation.md`](results/ablation.md).
 3. **Engine age is a small but real signal.** Removing the current-cycle feature adds 0.7 to 1.1 RMSE.
 4. **Errors are smallest near failure.** Below 25 remaining cycles the mean absolute error is 2.7 to 5.2 cycles. That is the range where maintenance decisions are made. The largest errors, 10.6 to 16.1 cycles, fall between 50 and 99 remaining cycles.
@@ -53,7 +53,7 @@ Zheng et al. (2017) report LSTM RMSE of 16.14 on FD001 and 16.18 on FD003, as ci
   - Ridge regression and histogram gradient-boosted trees, both on per-sensor last value, mean, standard deviation and slope, plus engine age.
   - A 3-layer 1D CNN and a 2-layer LSTM in PyTorch. They train with Adam and halve the learning rate on plateau. Early stopping uses validation RMSE, and the weights from the best epoch are restored.
 - **Metrics.** RMSE, MAE, mean bias and the PHM08 asymmetric score, which penalises late predictions more than early ones.
-- **Determinism.** Seeds fix the split, k-means, tree and network initialisation, and batch order. PyTorch runs with deterministic algorithms and 4 CPU threads. Rerunning with the same versions reproduces the committed numbers exactly.
+- **Determinism.** Seeds fix the split, k-means, tree and network initialisation, and batch order. PyTorch runs with deterministic algorithms and 4 CPU threads. Rerunning with the same versions reproduces the committed numbers exactly. When this project moved from my profile repository, I reran all 100 runs and the ablation here: every metric and every prediction matched the earlier run, and only the fit times changed.
 
 ## Reproduce
 
