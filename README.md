@@ -1,5 +1,7 @@
 # AeroPredict: remaining-useful-life prediction on NASA C-MAPSS
 
+[![CI](https://github.com/maahithium/cmapss-rul-benchmark/actions/workflows/ci.yml/badge.svg)](https://github.com/maahithium/cmapss-rul-benchmark/actions/workflows/ci.yml)
+
 This project predicts how many cycles a turbofan engine has left before failure, using NASA's C-MAPSS run-to-failure simulations. It compares five models on all four subsets (FD001–FD004), with 5 seeds each and engine-level validation splits. Every number below comes from the committed files in [`results/`](results/), and CI reruns part of the benchmark to check that they reproduce.
 
 ## Results
@@ -58,7 +60,8 @@ Zheng et al. (2017) report LSTM RMSE of 16.14 on FD001 and 16.18 on FD003, as ci
 These steps use Python 3.11+ on CPU. The full benchmark takes about 35 minutes when the subsets run one after another on an 8-core machine. Subsets can also run in parallel with `--subsets`.
 
 ```sh
-cd flagships/aeropredict
+git clone https://github.com/maahithium/cmapss-rul-benchmark.git
+cd cmapss-rul-benchmark
 python -m pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
 python -m pytest                                                     # 32 unit and integration tests
 python -m aeropredict.run --data-dir data --download --out results   # all subsets x 5 seeds x 5 models
